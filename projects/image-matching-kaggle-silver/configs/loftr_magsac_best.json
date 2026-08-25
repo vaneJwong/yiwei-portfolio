@@ -1,0 +1,23 @@
+{
+  "model": {
+    "name": "LoFTR",
+    "checkpoint": "loftr_outdoor.ckpt",
+    "library": "kornia"
+  },
+  "preprocessing": {
+    "max_image_side": 840,
+    "convert_to_grayscale": true
+  },
+  "geometry": {
+    "estimator": "cv2.USAC_MAGSAC",
+    "ransac_reproj_threshold": 0.157395,
+    "confidence": 0.99997,
+    "max_iterations": 247964,
+    "minimum_matches": 8
+  },
+  "competition_result": {
+    "score": 0.726,
+    "placement": "40 / 642 teams",
+    "medal": "Silver"
+  }
+}

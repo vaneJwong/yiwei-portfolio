@@ -112,6 +112,16 @@ To make this a fully polished portfolio repository, the next additions should be
 - a cleaner export of the final notebook logic into reusable scripts
 - if available, leaderboard screenshots or result artifacts
 
+## Repository Contents Added
+
+This repository now includes:
+
+- the original Kaggle notebook in `notebooks/`
+- a cleaned configuration snapshot in `configs/loftr_magsac_best.json`
+- a portfolio-friendly script version of the core inference logic in `src/loftr_magsac_inference.py`
+
+These files are meant to make the project easier to review than a competition notebook alone.
+
 ## Honest Positioning
 
 This project should be presented as:
