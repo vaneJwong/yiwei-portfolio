@@ -89,6 +89,31 @@ a {
   padding: 0.7rem 1rem;
 }
 
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+  padding: 0.28rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.language-pill {
+  border: 0;
+  border-radius: 9999px;
+  padding: 0.55rem 0.9rem;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  cursor: pointer;
+}
+
+.language-pill-active {
+  background: var(--color-accent);
+  color: #191919;
+  font-weight: 700;
+}
+
 .menu-button {
   display: inline-flex;
   height: 4rem;

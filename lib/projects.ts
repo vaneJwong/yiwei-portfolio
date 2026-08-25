@@ -1,310 +1,476 @@
+import type { Language } from "@/components/language-context";
+
+export type LocalizedText = {
+  en: string;
+  zh: string;
+};
+
 export type Project = {
   slug: string;
-  title: string;
+  title: LocalizedText;
   year: string;
-  role: string;
-  category: string;
-  summary: string;
-  problem: string;
-  keyFinding: string;
+  role: LocalizedText;
+  category: LocalizedText;
+  summary: LocalizedText;
+  problem: LocalizedText;
+  keyFinding: LocalizedText;
   accent: string;
   tags: string[];
-  metrics: { label: string; value: string }[];
+  metrics: { label: LocalizedText; value: LocalizedText }[];
   caseStudy?: {
-    dataset: string[];
-    methodology: string[];
-    results: string[];
-    limitations: string[];
-    recommendations: string[];
-    futureDirections: string[];
+    dataset: LocalizedText[];
+    methodology: LocalizedText[];
+    results: LocalizedText[];
+    limitations: LocalizedText[];
+    recommendations: LocalizedText[];
+    futureDirections: LocalizedText[];
   };
   sections: {
-    title: string;
-    body: string[];
+    title: LocalizedText;
+    body: LocalizedText[];
   }[];
 };
+
+function text(en: string, zh: string): LocalizedText {
+  return { en, zh };
+}
+
+export function getLocalizedText<T extends LocalizedText | LocalizedText[]>(
+  value: T,
+  language: Language,
+): T extends LocalizedText[] ? string[] : string {
+  if (Array.isArray(value)) {
+    return value.map((item) => item[language]) as T extends LocalizedText[] ? string[] : string;
+  }
+
+  return value[language] as T extends LocalizedText[] ? string[] : string;
+}
 
 export const projects: Project[] = [
   {
     slug: "image-matching-kaggle-silver",
-    title: "Kaggle Silver Medal: Image Matching Challenge 2022",
+    title: text(
+      "Kaggle Silver Medal: Image Matching Challenge 2022",
+      "Kaggle 银牌：Image Matching Challenge 2022",
+    ),
     year: "2022",
-    role: "Computer Vision / Competition Project",
-    category: "Machine Learning",
-    summary:
+    role: text("Computer Vision / Competition Project", "计算机视觉 / 竞赛项目"),
+    category: text("Machine Learning", "机器学习"),
+    summary: text(
+      "Built on top of a LoFTR image matching baseline, then improved inference flow and geometric verification parameters to push the Kaggle Image Matching Challenge 2022 score to 0.726 and earn a silver medal.",
       "基于 LoFTR 图像匹配 baseline 继续优化推理流程和几何验证参数，在 Kaggle Image Matching Challenge 2022 中将分数推进到 0.726，并获得银牌。",
-    problem:
+    ),
+    problem: text(
+      "The competition required robust image matching and camera-geometry reasoning across large viewpoint changes, lighting variation, occlusion, and repeated structures.",
       "比赛要求在不同视角、光照和场景条件下完成图像匹配与相机位姿估计，这类任务容易受到重复纹理、遮挡和视角变化影响。",
-    keyFinding:
+    ),
+    keyFinding: text(
+      "The performance gain did not come from swapping in a new model, but from stabilizing and tuning the full LoFTR pipeline: image resizing, grayscale input, MAGSAC parameters, and submission logic.",
       "真正带来提升的不是单一模型替换，而是对完整 LoFTR matching pipeline 的工程化优化，包括图像缩放、灰度输入、MAGSAC 参数和提交流程的稳定化。",
+    ),
     accent:
       "linear-gradient(135deg, rgba(101, 154, 255, 0.95), rgba(40, 81, 170, 0.92) 56%, rgba(15, 22, 46, 1))",
     tags: ["Computer Vision", "Kaggle", "Image Matching", "SfM", "Pose Estimation"],
     metrics: [
-      { label: "Competition", value: "Image Matching 2022" },
-      { label: "Placement", value: "40 / 642 teams" },
-      { label: "Best Score", value: "0.726" },
-      { label: "Core Stack", value: "LoFTR + MAGSAC" },
+      { label: text("Competition", "竞赛"), value: text("Image Matching 2022", "Image Matching 2022") },
+      { label: text("Placement", "排名"), value: text("40 / 642 teams", "40 / 642 队") },
+      { label: text("Best Score", "最佳分数"), value: text("0.726", "0.726") },
+      { label: text("Core Stack", "核心技术"), value: text("LoFTR + MAGSAC", "LoFTR + MAGSAC") },
     ],
     caseStudy: {
       dataset: [
-        "Competition-provided multi-view image pairs from the Kaggle Image Matching Challenge 2022 test set.",
-        "The task centered on predicting a valid fundamental matrix for each sample under challenging conditions such as viewpoint change, repeated structure, and visually ambiguous scenes.",
-        "The implemented notebook operated on Kaggle-hosted competition files and processed pairs one sample at a time for submission generation.",
+        text(
+          "Competition-provided multi-view image pairs from the Kaggle Image Matching Challenge 2022 test set.",
+          "数据来自 Kaggle Image Matching Challenge 2022 提供的多视角图像对测试集。",
+        ),
+        text(
+          "The task centered on predicting a valid fundamental matrix for each sample under challenging conditions such as viewpoint change, repeated structure, and visually ambiguous scenes.",
+          "任务目标是在视角变化、重复结构和视觉歧义较强的场景下，为每个样本预测有效的 fundamental matrix。",
+        ),
+        text(
+          "The implemented notebook operated on Kaggle-hosted competition files and processed pairs one sample at a time for submission generation.",
+          "这份 notebook 直接基于 Kaggle 托管的竞赛文件运行，并按样本逐对处理图像生成提交结果。",
+        ),
       ],
       methodology: [
-        "Use a pretrained outdoor LoFTR matcher from Kornia to generate dense correspondences between image pairs.",
-        "Resize each image so the maximum side becomes 840 pixels, convert to grayscale, and run inference on GPU for the matching stage.",
-        "Estimate the fundamental matrix using OpenCV USAC_MAGSAC, then tune threshold, confidence, and iteration settings through a small parametric study.",
+        text(
+          "Use a pretrained outdoor LoFTR matcher from Kornia to generate dense correspondences between image pairs.",
+          "使用 Kornia 的 pretrained outdoor LoFTR matcher，为图像对生成稠密对应点。",
+        ),
+        text(
+          "Resize each image so the maximum side becomes 840 pixels, convert to grayscale, and run inference on GPU for the matching stage.",
+          "将图像最长边缩放到 840 像素，转成灰度图，并在 GPU 上完成匹配推理。",
+        ),
+        text(
+          "Estimate the fundamental matrix using OpenCV USAC_MAGSAC, then tune threshold, confidence, and iteration settings through a small parametric study.",
+          "使用 OpenCV 的 USAC_MAGSAC 估计 fundamental matrix，并通过小规模参数研究调整 threshold、confidence 和 iteration 设置。",
+        ),
       ],
       results: [
-        "The final Kaggle notebook reached a score of 0.726.",
-        "The team placed 40th out of 642 teams and earned a silver medal.",
-        "The strongest gain documented in the notebook came from MAGSAC parameter tuning, where the best tested setting improved the score over the baseline 0.723 configuration.",
+        text("The final Kaggle notebook reached a score of 0.726.", "最终 Kaggle notebook 分数达到 0.726。"),
+        text(
+          "The team placed 40th out of 642 teams and earned a silver medal.",
+          "队伍最终排名 642 支队伍中的第 40 名，获得银牌。",
+        ),
+        text(
+          "The clearest gain documented in the notebook came from MAGSAC parameter tuning, where the best tested setting improved the score beyond the baseline 0.723 configuration.",
+          "从 notebook 记录来看，最明显的提升来自 MAGSAC 参数调优，最佳设置将分数从大约 0.723 推进到 0.726。",
+        ),
       ],
       limitations: [
-        "This notebook was built on top of an existing LoFTR baseline rather than from a blank slate, so the portfolio framing should emphasize optimization, adaptation, and experimentation.",
-        "The current notebook is competition-focused and not yet packaged like a clean production repository.",
-        "The existing version documents inference and tuning, but it would benefit from additional visual examples and a clearer ablation-style summary.",
+        text(
+          "This notebook was built on top of an existing LoFTR baseline rather than from a blank slate, so the portfolio framing should emphasize optimization, adaptation, and experimentation.",
+          "这份 notebook 是基于现有 LoFTR baseline 继续优化，而不是从零写起，因此作品集表达上应强调优化、适配和实验能力。",
+        ),
+        text(
+          "The current notebook is competition-focused and not yet packaged like a clean production repository.",
+          "当前 notebook 更偏竞赛提交风格，还没有整理成结构清晰、适合工程展示的仓库形式。",
+        ),
+        text(
+          "The existing version documents inference and tuning, but it would benefit from additional visual examples and a clearer ablation-style summary.",
+          "现有版本已经展示了推理和调参，但如果补充更多可视化例子和更清晰的 ablation summary，会更适合作品集。",
+        ),
       ],
       recommendations: [
-        "Present the project as a strong example of taking an advanced baseline, understanding its moving parts, and improving leaderboard performance through systematic tuning.",
-        "Add one pipeline diagram and a short explanation of where LoFTR ends and geometric verification begins, so the method is easier to understand for recruiters.",
-        "Include qualitative match visualizations to show how inlier filtering improves correspondence quality in difficult scenes.",
+        text(
+          "Present the project as a strong example of taking an advanced baseline, understanding its moving parts, and improving leaderboard performance through systematic tuning.",
+          "把这个项目包装成“快速理解先进 baseline、掌握其关键模块，并通过系统调优提升 leaderboard 成绩”的案例会最有说服力。",
+        ),
+        text(
+          "Add one pipeline diagram and a short explanation of where LoFTR ends and geometric verification begins, so the method is easier to understand for recruiters.",
+          "建议补一张 pipeline diagram，并简要解释 LoFTR 匹配和几何验证分别负责什么，这样招聘方更容易理解你的方法。",
+        ),
+        text(
+          "Include qualitative match visualizations to show how inlier filtering improves correspondence quality in difficult scenes.",
+          "再加一些匹配可视化图，展示 inlier filtering 如何在困难场景中提升对应点质量，会非常加分。",
+        ),
       ],
       futureDirections: [
-        "Repackage the original Kaggle notebook into a cleaner repository with organized scripts, assets, and reproducible settings.",
-        "Add a post-competition visual analysis comparing raw LoFTR matches versus inliers retained after MAGSAC filtering.",
-        "Extend the project with a short comparison against another matching approach to show broader experimentation beyond one baseline.",
+        text(
+          "Repackage the original Kaggle notebook into a cleaner repository with organized scripts, assets, and reproducible settings.",
+          "把原始 Kaggle notebook 重构成更清晰的仓库，整理脚本、资源文件和可复现实验设置。",
+        ),
+        text(
+          "Add a post-competition visual analysis comparing raw LoFTR matches versus inliers retained after MAGSAC filtering.",
+          "补一个赛后分析，对比原始 LoFTR 匹配结果和经过 MAGSAC 过滤后的 inlier 效果。",
+        ),
+        text(
+          "Extend the project with a short comparison against another matching approach to show broader experimentation beyond one baseline.",
+          "如果再补一个与其他 matching 方法的对比实验，就能更好体现你在 baseline 之外的探索能力。",
+        ),
       ],
     },
     sections: [
       {
-        title: "Why This Project Matters",
+        title: text("Why This Project Matters", "为什么这个项目重要"),
         body: [
-          "这个项目和普通练习题不一样，因为它本身已经有非常强的外部证明力。Kaggle 银牌和 40 / 642 的排名说明你不仅能运行模型，还能在真实竞赛环境下持续调参、验证和优化。",
-          "对作品集来说，它最适合被包装成一个高技术含量项目，用来证明你有处理复杂计算机视觉问题的能力。",
+          text(
+            "This project carries strong external proof. A Kaggle silver medal and a 40 / 642 finish show not just model usage, but the ability to tune, validate, and improve under real leaderboard pressure.",
+            "这个项目和普通练习题不一样，因为它本身已经有非常强的外部证明力。Kaggle 银牌和 40 / 642 的排名说明你不仅能运行模型，还能在真实竞赛环境下持续调参、验证和优化。",
+          ),
+          text(
+            "For the portfolio, it works best as a high-technical-depth case study that proves comfort with complex computer vision workflows.",
+            "对作品集来说，它最适合被包装成一个高技术含量项目，用来证明你有处理复杂计算机视觉问题的能力。",
+          ),
         ],
       },
       {
-        title: "Technical Approach",
+        title: text("Technical Approach", "技术方法"),
         body: [
-          "从 notebook 看，这个方案的核心是使用 Kornia 的 pretrained LoFTR 生成对应点，然后用 OpenCV 的 USAC_MAGSAC 估计 fundamental matrix。",
-          "你还做了一个小型参数研究，比较不同的阈值、置信度和迭代次数设置，并最终把成绩推进到 0.726。",
+          text(
+            "The notebook centers on Kornia's pretrained LoFTR for correspondence generation, followed by OpenCV USAC_MAGSAC to estimate the fundamental matrix.",
+            "从 notebook 看，这个方案的核心是使用 Kornia 的 pretrained LoFTR 生成对应点，然后用 OpenCV 的 USAC_MAGSAC 估计 fundamental matrix。",
+          ),
+          text(
+            "You also ran a compact parameter study across threshold, confidence, and iteration settings, ultimately pushing the score to 0.726.",
+            "你还做了一个小型参数研究，比较不同的阈值、置信度和迭代次数设置，并最终把成绩推进到 0.726。",
+          ),
         ],
       },
       {
-        title: "How To Present It Honestly And Strongly",
+        title: text("How To Present It Honestly And Strongly", "如何真实又有力地表达"),
         body: [
-          "这个项目最好的包装方式不是说‘我从零发明了一套新方法’，而是清楚说明你基于 LoFTR baseline 做了有效优化，并且拿到了实打实的竞赛结果。",
-          "这种写法反而更像真实工作场景，也更能体现你快速理解现有方案、改进 pipeline、并把结果推高的能力。",
+          text(
+            "The strongest framing is not to claim a from-scratch invention, but to show that you took a strong LoFTR baseline, understood it quickly, and improved it effectively with real results.",
+            "这个项目最好的包装方式不是说‘我从零发明了一套新方法’，而是清楚说明你基于 LoFTR baseline 做了有效优化，并且拿到了实打实的竞赛结果。",
+          ),
+          text(
+            "That framing actually feels more like real work and better demonstrates the ability to understand existing systems, refine a pipeline, and move performance meaningfully.",
+            "这种写法反而更像真实工作场景，也更能体现你快速理解现有方案、改进 pipeline、并把结果推高的能力。",
+          ),
         ],
       },
     ],
   },
   {
     slug: "ai-search-trends-analysis",
-    title: "AI Search Trends and Market Interest Analysis",
+    title: text("AI Search Trends and Market Interest Analysis", "AI 搜索趋势与市场关注度分析"),
     year: "2026",
-    role: "Market Intelligence",
-    category: "Market Trends",
-    summary:
+    role: text("Market Intelligence", "市场洞察"),
+    category: text("Market Trends", "市场趋势"),
+    summary: text(
+      "Use Google Trends to compare ChatGPT, Claude, Gemini, and Perplexity, then analyze how market attention shifts across AI tools.",
       "用 Google Trends 比较 ChatGPT、Claude、Gemini 和 Perplexity 的关注度变化，分析 AI 工具市场兴趣如何迁移。",
-    problem:
+    ),
+    problem: text(
+      "When AI products evolve quickly, teams often struggle to tell which tools are gaining attention and which have entered a more stable platform competition phase.",
       "当 AI 产品更新速度很快时，团队往往很难快速判断哪些工具的用户关注正在上升，哪些已经进入平台化竞争阶段。",
-    keyFinding:
+    ),
+    keyFinding: text(
+      "Search interest does not move up together. It splits across launches, regions, and use cases, which turns “who is hottest” into a time- and market-specific question.",
       "搜索兴趣并不只是一起上涨，而是会在产品更新、地区偏好和使用场景之间发生分化，这让“谁更热门”变成了一个需要按时间和市场拆开的分析问题。",
+    ),
     accent:
       "linear-gradient(135deg, rgba(117, 149, 255, 0.95), rgba(73, 95, 206, 0.9) 54%, rgba(18, 27, 72, 1))",
     tags: ["Google Trends", "Time Series", "Market Research", "Visualization"],
     metrics: [
-      { label: "Tools Compared", value: "4 AI products" },
-      { label: "Primary Source", value: "Google Trends" },
-      { label: "Core Output", value: "Market interest case study" },
+      { label: text("Tools Compared", "对比工具"), value: text("4 AI products", "4 个 AI 产品") },
+      { label: text("Primary Source", "主要数据源"), value: text("Google Trends", "Google Trends") },
+      { label: text("Core Output", "核心产出"), value: text("Market interest case study", "市场关注度案例分析") },
     ],
     caseStudy: {
       dataset: [
-        "Google Trends search-interest data comparing ChatGPT, Claude, Gemini, and Perplexity.",
-        "Primary scope: Worldwide, Web Search, with both a 12-month view for longer-term movement and a 90-day view for more detailed short-term signals.",
-        "The dataset is relative-index based, which means values show normalized interest rather than absolute search volume.",
+        text("Google Trends search-interest data comparing ChatGPT, Claude, Gemini, and Perplexity.", "Google Trends 搜索热度数据，对比 ChatGPT、Claude、Gemini 和 Perplexity。"),
+        text("Primary scope: Worldwide, Web Search, with both a 12-month view for longer-term movement and a 90-day view for more detailed short-term signals.", "主要范围：Worldwide、Web Search，同时保留 12 个月长期趋势和 90 天短期变化两个时间窗口。"),
+        text("The dataset is relative-index based, which means values show normalized interest rather than absolute search volume.", "数据是相对指数，不是绝对搜索量，因此更适合看相对变化和注意力迁移。"),
       ],
       methodology: [
-        "Compare normalized search interest across four AI tools over time to identify sustained leaders, volatility, and possible momentum shifts.",
-        "Break the trend into shorter windows to detect event-driven changes that may be hidden in a longer aggregated view.",
-        "Supplement the time series with geography and related-query views to distinguish broad market leadership from local spikes or temporary curiosity.",
+        text("Compare normalized search interest across four AI tools over time to identify sustained leaders, volatility, and possible momentum shifts.", "比较 4 个 AI 工具随时间变化的标准化搜索热度，识别长期领先者、波动性和潜在动量变化。"),
+        text("Break the trend into shorter windows to detect event-driven changes that may be hidden in a longer aggregated view.", "把长期趋势进一步拆成更短的时间窗口，以识别在长周期视图中可能被掩盖的事件驱动变化。"),
+        text("Supplement the time series with geography and related-query views to distinguish broad market leadership from local spikes or temporary curiosity.", "结合地区和 related queries 视图，区分广泛的市场领先地位与局部短期峰值。"),
       ],
       results: [
-        "The analysis framework is designed to separate long-run platform attention from short-run release-driven spikes.",
-        "A relative-index view makes it easier to discuss momentum, but it requires caution because a rise for one tool can lower the apparent share of others without meaning their raw demand collapsed.",
-        "This project is strongest when interpreted as an attention and positioning tracker, not a literal measure of usage or revenue.",
+        text("The analysis framework is designed to separate long-run platform attention from short-run release-driven spikes.", "这套分析框架的重点是把长期平台关注度与短期发布带来的峰值区分开。"),
+        text("A relative-index view makes it easier to discuss momentum, but it requires caution because a rise for one tool can lower the apparent share of others without meaning their raw demand collapsed.", "相对指数有利于讨论动量变化，但也要小心解读，因为某个工具上升时，其他工具的相对占比会下降，并不代表它们的真实需求一定崩塌。"),
+        text("This project is strongest when interpreted as an attention and positioning tracker, not a literal measure of usage or revenue.", "这个项目最适合被视为注意力和市场定位的追踪工具，而不是直接衡量真实使用量或收入。"),
       ],
       limitations: [
-        "Google Trends reports relative search interest, not actual user counts, active users, or paid conversions.",
-        "Different tools may attract different search behavior; stronger brand familiarity can reduce the need to search even when usage is high.",
-        "Trend shifts should be interpreted alongside product launches, media coverage, and geography, rather than as standalone proof of market share.",
+        text("Google Trends reports relative search interest, not actual user counts, active users, or paid conversions.", "Google Trends 提供的是相对搜索热度，不是实际用户数、活跃用户或付费转化。"),
+        text("Different tools may attract different search behavior; stronger brand familiarity can reduce the need to search even when usage is high.", "不同工具会带来不同的搜索行为；品牌越熟悉，用户越可能直接使用而不是搜索。"),
+        text("Trend shifts should be interpreted alongside product launches, media coverage, and geography, rather than as standalone proof of market share.", "趋势变化需要结合产品发布、媒体讨论和地区因素一起解读，不能单独当作市场份额证明。"),
       ],
       recommendations: [
-        "Use search-interest tracking as an early signal for changes in competitive attention, especially around launches, feature releases, and model announcements.",
-        "Pair the trend view with related queries to understand whether user attention is driven by curiosity, comparison, practical use cases, or switching behavior.",
-        "For a company monitoring the AI market, a lightweight monthly trend tracker could support messaging, content priorities, and partnership research.",
+        text("Use search-interest tracking as an early signal for changes in competitive attention, especially around launches, feature releases, and model announcements.", "可以把搜索热度追踪当成竞争注意力变化的前置信号，尤其适合观察产品发布、功能上线和模型更新前后。"),
+        text("Pair the trend view with related queries to understand whether user attention is driven by curiosity, comparison, practical use cases, or switching behavior.", "把趋势图和 related queries 结合起来，更容易判断用户注意力究竟来自好奇、对比、实际使用场景还是迁移行为。"),
+        text("For a company monitoring the AI market, a lightweight monthly trend tracker could support messaging, content priorities, and partnership research.", "如果面向公司级市场研究，这类轻量级月度趋势追踪器可以支持品牌信息、内容优先级和合作方向判断。"),
       ],
       futureDirections: [
-        "Add an event timeline that maps major product launches and announcements to sharp changes in search interest.",
-        "Extend the analysis by region to compare whether specific markets over-index for certain tools.",
-        "Combine trend data with news volume or social signals to build a more complete market-attention dashboard.",
+        text("Add an event timeline that maps major product launches and announcements to sharp changes in search interest.", "下一步可以加入事件时间线，把产品发布和模型更新与搜索热度峰值联系起来。"),
+        text("Extend the analysis by region to compare whether specific markets over-index for certain tools.", "还可以按地区扩展分析，比较不同市场是否对某些工具有明显偏好。"),
+        text("Combine trend data with news volume or social signals to build a more complete market-attention dashboard.", "进一步结合新闻量或社交信号，可以把它扩展成更完整的市场注意力 dashboard。"),
       ],
     },
     sections: [
       {
-        title: "Project Framing",
+        title: text("Project Framing", "项目定义"),
         body: [
-          "这个项目会把 AI 工具搜索热度当成一个市场信号，核心目标不是简单比较谁更火，而是分析用户注意力如何在不同工具之间迁移。",
-          "相比传统 Kaggle 题目，这个方向更像真实的市场洞察或增长分析，因为数据会持续变化，结论也必须建立在明确的时间窗口和地区范围上。",
+          text("This project treats AI search interest as a market signal. The goal is not just to decide who is hottest, but to see how attention shifts between tools.", "这个项目会把 AI 工具搜索热度当成一个市场信号，核心目标不是简单比较谁更火，而是分析用户注意力如何在不同工具之间迁移。"),
+          text("Compared with a standard static dataset project, this feels closer to real market intelligence because the data changes over time and conclusions depend on clear time windows and scope.", "相比传统 Kaggle 题目，这个方向更像真实的市场洞察或增长分析，因为数据会持续变化，结论也必须建立在明确的时间窗口和地区范围上。"),
         ],
       },
       {
-        title: "Business Questions",
+        title: text("Business Questions", "业务问题"),
         body: [
-          "哪些 AI 工具在最近一段时间获得了更稳定的市场关注，哪些只是在特定事件后出现短期峰值？",
-          "如果一个团队想判断内容投放、合作研究或竞品监控的重点对象，搜索兴趣能不能作为一个前置信号？",
+          text("Which AI tools are gaining stable market attention, and which only spike after specific events?", "哪些 AI 工具在最近一段时间获得了更稳定的市场关注，哪些只是在特定事件后出现短期峰值？"),
+          text("If a team wants to decide where to focus content, partnership research, or competitive monitoring, can search interest act as an early signal?", "如果一个团队想判断内容投放、合作研究或竞品监控的重点对象，搜索兴趣能不能作为一个前置信号？"),
         ],
       },
       {
-        title: "Analytical Plan",
+        title: text("Analytical Plan", "分析计划"),
         body: [
-          "第一步会比较 ChatGPT、Claude、Gemini 和 Perplexity 的整体搜索趋势，再拆到地区、时间节点和相关主题。",
-          "第二步会把热度变化和产品发布节奏联系起来，形成一版更接近商业解读的分析，而不只是画折线图。",
+          text("The first step is to compare overall trend movement for ChatGPT, Claude, Gemini, and Perplexity, then break the view down by geography, timing, and related topics.", "第一步会比较 ChatGPT、Claude、Gemini 和 Perplexity 的整体搜索趋势，再拆到地区、时间节点和相关主题。"),
+          text("The second step is to connect attention shifts to product launches and announcements, so the final output reads like business interpretation rather than only a line chart.", "第二步会把热度变化和产品发布节奏联系起来，形成一版更接近商业解读的分析，而不只是画折线图。"),
         ],
       },
       {
-        title: "Execution Roadmap",
+        title: text("Execution Roadmap", "执行路径"),
         body: [
-          "GitHub 版本会包含原始导出数据、清洗后的分析表、可复现图表脚本，以及一份能被招聘方快速读懂的 README。",
-          "作品集页面会展示浓缩后的商业问题、方法、主要发现和建议，而完整的数据处理细节放在仓库中，形成“网站讲故事 + GitHub 展示过程”的结构。",
+          text("The GitHub version will include raw exports, cleaned analysis tables, reproducible chart scripts, and a README that recruiters can scan quickly.", "GitHub 版本会包含原始导出数据、清洗后的分析表、可复现图表脚本，以及一份能被招聘方快速读懂的 README。"),
+          text("The portfolio page will present a distilled business problem, method, findings, and recommendations, while the repository shows the process in detail.", "作品集页面会展示浓缩后的商业问题、方法、主要发现和建议，而完整的数据处理细节放在仓库中，形成“网站讲故事 + GitHub 展示过程”的结构。"),
         ],
       },
       {
-        title: "Portfolio Value",
+        title: text("Portfolio Value", "作品集价值"),
         body: [
-          "这个项目能体现你对新产品和数字市场的敏感度，也很适合在面试里讲‘如何把一个开放数据源转成可执行洞察’。",
-          "它还能自然延伸成 dashboard、时间序列分析、甚至内容策略或 SEO 方向的后续项目。",
+          text("This project shows sensitivity to new products and digital markets, and it works well in interviews when discussing how an open data source can become practical insight.", "这个项目能体现你对新产品和数字市场的敏感度，也很适合在面试里讲‘如何把一个开放数据源转成可执行洞察’。"),
+          text("It can also naturally extend into a dashboard, time-series study, content strategy project, or SEO-style market tracker.", "它还能自然延伸成 dashboard、时间序列分析、甚至内容策略或 SEO 方向的后续项目。"),
         ],
       },
     ],
   },
   {
     slug: "online-retail-retention",
-    title: "Customer Retention, Segmentation, and Churn Prediction",
+    title: text(
+      "Customer Retention, Segmentation, and Churn Prediction",
+      "客户留存、分群与流失预测",
+    ),
     year: "2026",
-    role: "Analytics Case Study",
-    category: "Economics & Finance",
-    summary:
+    role: text("Analytics Case Study", "分析案例"),
+    category: text("Economics & Finance", "经济与金融"),
+    summary: text(
+      "A complete online retail case study spanning retention analysis, RFM segmentation, and churn prediction from data cleaning through business recommendations.",
       "围绕在线零售业务的留存、RFM 分群和流失预测，做出一套从清洗到业务建议的完整分析案例。",
-    problem:
+    ),
+    problem: text(
+      "E-commerce teams need a clearer way to identify high-value customers, churn-risk groups, and the retention actions worth prioritizing.",
       "电商业务需要更清楚地识别高价值客户、流失风险人群，以及最值得优先投入的留存动作。",
-    keyFinding:
+    ),
+    keyFinding: text(
+      "Purchase frequency and recency sharply separate high-value customers from high-risk churn segments, which makes retention prioritization more actionable.",
       "购买频次和最近一次购买时间能够明显拉开高价值客户与高流失风险客户，为定向召回优先级提供了直接依据。",
+    ),
     accent:
       "linear-gradient(135deg, rgba(249, 174, 88, 0.95), rgba(163, 83, 43, 0.82) 58%, rgba(46, 20, 11, 0.95))",
     tags: ["Python", "Pandas", "Retention", "RFM", "Logistic Regression"],
     metrics: [
-      { label: "Dataset", value: "Online Retail II" },
-      { label: "Output", value: "Retention + Churn" },
-      { label: "Narrative", value: "Hiring-ready" },
+      { label: text("Dataset", "数据集"), value: text("Online Retail II", "Online Retail II") },
+      { label: text("Output", "产出"), value: text("Retention + Churn", "留存 + 流失预测") },
+      { label: text("Narrative", "表达方式"), value: text("Hiring-ready", "适合求职展示") },
     ],
     sections: [
       {
-        title: "Project Framing",
+        title: text("Project Framing", "项目定义"),
         body: [
-          "这个项目来自现有的 online_retail_portfolio 分析脚本，核心问题是哪些客户最有价值、哪些客户更可能流失，以及业务应该先做什么。",
-          "相比只展示 notebook，这里把问题定义、分析链路和业务动作串成一个完整故事，更适合作品集呈现。",
+          text(
+            "This project grows out of an existing online retail analysis script. The core questions are which customers are most valuable, which are most likely to churn, and which actions deserve business focus first.",
+            "这个项目来自现有的 online_retail_portfolio 分析脚本，核心问题是哪些客户最有价值、哪些客户更可能流失，以及业务应该先做什么。",
+          ),
+          text(
+            "Instead of showing only a notebook, the portfolio version turns the problem definition, analysis chain, and business actions into a coherent story.",
+            "相比只展示 notebook，这里把问题定义、分析链路和业务动作串成一个完整故事，更适合作品集呈现。",
+          ),
         ],
       },
       {
-        title: "Method",
+        title: text("Method", "方法"),
         body: [
-          "分析流程覆盖数据清洗、cohort retention、RFM segmentation、churn labeling 和 logistic regression baseline。",
-          "这样的结构既能体现基础分析能力，也能展示从描述性分析走向简单建模的能力跨度。",
+          text(
+            "The workflow covers cleaning, cohort retention analysis, RFM segmentation, churn labeling, and a logistic-regression baseline.",
+            "分析流程覆盖数据清洗、cohort retention、RFM segmentation、churn labeling 和 logistic regression baseline。",
+          ),
+          text(
+            "This structure demonstrates both core analytical thinking and the ability to move from descriptive analysis into simple modeling.",
+            "这样的结构既能体现基础分析能力，也能展示从描述性分析走向简单建模的能力跨度。",
+          ),
         ],
       },
       {
-        title: "Why It Matters",
+        title: text("Why It Matters", "为什么重要"),
         body: [
-          "招聘方通常不是只看你会不会写代码，而是看你能不能把业务问题拆开、做判断、再提建议。",
-          "这个案例页就是为那件事服务的：让项目更像决策支持，而不是练习题。",
+          text(
+            "Hiring teams are rarely only looking for code. They want to see whether you can break down a business problem, make judgments, and recommend actions.",
+            "招聘方通常不是只看你会不会写代码，而是看你能不能把业务问题拆开、做判断、再提建议。",
+          ),
+          text(
+            "That is the purpose of this case-study page: to make the project read more like decision support than a classroom exercise.",
+            "这个案例页就是为那件事服务的：让项目更像决策支持，而不是练习题。",
+          ),
         ],
       },
     ],
   },
   {
     slug: "hotel-cancellation-analysis",
-    title: "Hotel Booking Cancellation Analysis",
+    title: text("Hotel Booking Cancellation Analysis", "酒店预订取消率分析"),
     year: "2026",
-    role: "Business Analytics",
-    category: "Data Visualization",
-    summary:
+    role: text("Business Analytics", "商业分析"),
+    category: text("Data Visualization", "数据可视化"),
+    summary: text(
+      "Identify booking-risk patterns through cancellation analysis to help hotel teams improve channel strategy and reservation policy.",
       "通过取消率模式分析识别订单风险来源，帮助酒店团队优化渠道策略和预订政策。",
-    problem:
+    ),
+    problem: text(
+      "Hotel cancellations directly affect occupancy forecasting, revenue planning, and staffing decisions, so the main drivers of cancellation need to be identified clearly.",
       "酒店预订取消会直接影响入住率预测、收入规划和运营排班，需要识别最关键的取消驱动因素。",
-    keyFinding:
+    ),
+    keyFinding: text(
+      "Lead time, room choice, and booking channel often combine to shape cancellation risk, which means a single uniform cancellation policy may be inefficient.",
       "预订提前期、房型选择和渠道来源往往会共同影响取消风险，说明简单统一的取消政策可能并不高效。",
+    ),
     accent:
       "linear-gradient(135deg, rgba(129, 172, 255, 0.95), rgba(55, 84, 170, 0.9) 58%, rgba(17, 27, 60, 1))",
     tags: ["EDA", "Business Metrics", "Visualization", "Cancellation"],
     metrics: [
-      { label: "Focus", value: "Revenue Risk" },
-      { label: "Lens", value: "Booking Behavior" },
-      { label: "Use", value: "Ops Decisions" },
+      { label: text("Focus", "关注点"), value: text("Revenue Risk", "收入风险") },
+      { label: text("Lens", "分析视角"), value: text("Booking Behavior", "预订行为") },
+      { label: text("Use", "业务用途"), value: text("Ops Decisions", "运营决策") },
     ],
     sections: [
       {
-        title: "Business Context",
+        title: text("Business Context", "业务背景"),
         body: [
-          "取消率分析很适合作品集，因为它和收入、排班、库存管理都直接相关。",
-          "这个案例可以突出你如何从一个常见业务指标入手，追到更具体的运营解释。",
+          text(
+            "Cancellation analysis works well in a portfolio because it ties directly to revenue, staffing, and inventory management.",
+            "取消率分析很适合作品集，因为它和收入、排班、库存管理都直接相关。",
+          ),
+          text(
+            "This case can show how you start with a common business metric and trace it into a more specific operational explanation.",
+            "这个案例可以突出你如何从一个常见业务指标入手，追到更具体的运营解释。",
+          ),
         ],
       },
       {
-        title: "Analytical Angle",
+        title: text("Analytical Angle", "分析角度"),
         body: [
-          "如果你后续补上图表，可以重点展示渠道分布、提前期分组、价格区间和取消率之间的差异。",
-          "这种结构会让页面既像案例复盘，也像一份浓缩版业务报告。",
+          text(
+            "If you add charts later, the strongest views will likely compare channel mix, lead-time groups, price bands, and cancellation rates.",
+            "如果你后续补上图表，可以重点展示渠道分布、提前期分组、价格区间和取消率之间的差异。",
+          ),
+          text(
+            "That structure makes the page read partly like a project retrospective and partly like a compressed business report.",
+            "这种结构会让页面既像案例复盘，也像一份浓缩版业务报告。",
+          ),
         ],
       },
     ],
   },
   {
     slug: "customer-journey-exploration",
-    title: "Customer Journey Exploration",
+    title: text("Customer Journey Exploration", "客户旅程探索"),
     year: "2026",
-    role: "Product / Growth Analytics",
-    category: "Machine Learning",
-    summary:
+    role: text("Product / Growth Analytics", "产品 / 增长分析"),
+    category: text("Machine Learning", "机器学习"),
+    summary: text(
+      "Use sample customer journey data to map behavior paths and show how funnel and stage-conversion analysis can reveal growth opportunities.",
       "围绕客户旅程样本数据梳理行为路径，展示如何从漏斗和阶段转化角度发现增长机会。",
-    problem:
+    ),
+    problem: text(
+      "When teams only see the final conversion result, it becomes difficult to tell where users are actually getting stuck.",
       "当团队只看到最终转化结果时，往往难以知道用户到底卡在哪个阶段。",
-    keyFinding:
+    ),
+    keyFinding: text(
+      "Once the journey is broken into stages, the biggest opportunities often appear before the final step, especially in earlier drop-off and stagnation points.",
       "如果把旅程按阶段拆开，优化空间通常不在最后一步，而在前中段的流失与停滞位置。",
+    ),
     accent:
       "linear-gradient(135deg, rgba(133, 246, 201, 0.95), rgba(26, 119, 99, 0.88) 58%, rgba(5, 41, 36, 1))",
     tags: ["Funnel", "Journey", "Product Analytics", "Behavior"],
     metrics: [
-      { label: "Focus", value: "Journey Stages" },
-      { label: "Output", value: "Drop-off Insight" },
-      { label: "Decision", value: "Growth Priorities" },
+      { label: text("Focus", "关注点"), value: text("Journey Stages", "旅程阶段") },
+      { label: text("Output", "产出"), value: text("Drop-off Insight", "流失洞察") },
+      { label: text("Decision", "业务决策"), value: text("Growth Priorities", "增长优先级") },
     ],
     sections: [
       {
-        title: "Portfolio Value",
+        title: text("Portfolio Value", "作品集价值"),
         body: [
-          "这类项目能补足你在电商和运营以外的产品分析表达，显示你也能处理行为漏斗类问题。",
-          "即使当前还是基础数据集，也很适合包装成一个对增长团队友好的案例。",
+          text(
+            "This type of project broadens your portfolio beyond e-commerce and operations, showing that you can also work on behavior-funnel and product-growth questions.",
+            "这类项目能补足你在电商和运营以外的产品分析表达，显示你也能处理行为漏斗类问题。",
+          ),
+          text(
+            "Even if the current dataset is simple, it can still be packaged into a case that feels relevant to growth teams.",
+            "即使当前还是基础数据集，也很适合包装成一个对增长团队友好的案例。",
+          ),
         ],
       },
       {
-        title: "How To Extend",
+        title: text("How To Extend", "如何扩展"),
         body: [
-          "下一步可以加入分群漏斗、渠道差异和阶段间转化对比，让页面更接近真实工作场景。",
+          text(
+            "The next step would be to add segmented funnels, channel differences, and stage-to-stage conversion comparisons so the page feels closer to real work.",
+            "下一步可以加入分群漏斗、渠道差异和阶段间转化对比，让页面更接近真实工作场景。",
+          ),
         ],
       },
     ],
