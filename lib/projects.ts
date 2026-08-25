@@ -41,9 +41,9 @@ export const projects: Project[] = [
       "linear-gradient(135deg, rgba(117, 149, 255, 0.95), rgba(73, 95, 206, 0.9) 54%, rgba(18, 27, 72, 1))",
     tags: ["Google Trends", "Time Series", "Market Research", "Visualization"],
     metrics: [
-      { label: "Source", value: "Google Trends" },
-      { label: "Focus", value: "AI Tool Demand" },
-      { label: "Output", value: "Trend Dashboard" },
+      { label: "Tools Compared", value: "4 AI products" },
+      { label: "Primary Source", value: "Google Trends" },
+      { label: "Core Output", value: "Market interest case study" },
     ],
     caseStudy: {
       dataset: [
@@ -86,10 +86,24 @@ export const projects: Project[] = [
         ],
       },
       {
+        title: "Business Questions",
+        body: [
+          "哪些 AI 工具在最近一段时间获得了更稳定的市场关注，哪些只是在特定事件后出现短期峰值？",
+          "如果一个团队想判断内容投放、合作研究或竞品监控的重点对象，搜索兴趣能不能作为一个前置信号？",
+        ],
+      },
+      {
         title: "Analytical Plan",
         body: [
           "第一步会比较 ChatGPT、Claude、Gemini 和 Perplexity 的整体搜索趋势，再拆到地区、时间节点和相关主题。",
           "第二步会把热度变化和产品发布节奏联系起来，形成一版更接近商业解读的分析，而不只是画折线图。",
+        ],
+      },
+      {
+        title: "Execution Roadmap",
+        body: [
+          "GitHub 版本会包含原始导出数据、清洗后的分析表、可复现图表脚本，以及一份能被招聘方快速读懂的 README。",
+          "作品集页面会展示浓缩后的商业问题、方法、主要发现和建议，而完整的数据处理细节放在仓库中，形成“网站讲故事 + GitHub 展示过程”的结构。",
         ],
       },
       {
