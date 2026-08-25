@@ -26,6 +26,83 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "image-matching-kaggle-silver",
+    title: "Kaggle Silver Medal: Image Matching Challenge 2022",
+    year: "2022",
+    role: "Computer Vision / Competition Project",
+    category: "Machine Learning",
+    summary:
+      "基于 LoFTR 图像匹配 baseline 继续优化推理流程和几何验证参数，在 Kaggle Image Matching Challenge 2022 中将分数推进到 0.726，并获得银牌。",
+    problem:
+      "比赛要求在不同视角、光照和场景条件下完成图像匹配与相机位姿估计，这类任务容易受到重复纹理、遮挡和视角变化影响。",
+    keyFinding:
+      "真正带来提升的不是单一模型替换，而是对完整 LoFTR matching pipeline 的工程化优化，包括图像缩放、灰度输入、MAGSAC 参数和提交流程的稳定化。",
+    accent:
+      "linear-gradient(135deg, rgba(101, 154, 255, 0.95), rgba(40, 81, 170, 0.92) 56%, rgba(15, 22, 46, 1))",
+    tags: ["Computer Vision", "Kaggle", "Image Matching", "SfM", "Pose Estimation"],
+    metrics: [
+      { label: "Competition", value: "Image Matching 2022" },
+      { label: "Placement", value: "40 / 642 teams" },
+      { label: "Best Score", value: "0.726" },
+      { label: "Core Stack", value: "LoFTR + MAGSAC" },
+    ],
+    caseStudy: {
+      dataset: [
+        "Competition-provided multi-view image pairs from the Kaggle Image Matching Challenge 2022 test set.",
+        "The task centered on predicting a valid fundamental matrix for each sample under challenging conditions such as viewpoint change, repeated structure, and visually ambiguous scenes.",
+        "The implemented notebook operated on Kaggle-hosted competition files and processed pairs one sample at a time for submission generation.",
+      ],
+      methodology: [
+        "Use a pretrained outdoor LoFTR matcher from Kornia to generate dense correspondences between image pairs.",
+        "Resize each image so the maximum side becomes 840 pixels, convert to grayscale, and run inference on GPU for the matching stage.",
+        "Estimate the fundamental matrix using OpenCV USAC_MAGSAC, then tune threshold, confidence, and iteration settings through a small parametric study.",
+      ],
+      results: [
+        "The final Kaggle notebook reached a score of 0.726.",
+        "The team placed 40th out of 642 teams and earned a silver medal.",
+        "The strongest gain documented in the notebook came from MAGSAC parameter tuning, where the best tested setting improved the score over the baseline 0.723 configuration.",
+      ],
+      limitations: [
+        "This notebook was built on top of an existing LoFTR baseline rather than from a blank slate, so the portfolio framing should emphasize optimization, adaptation, and experimentation.",
+        "The current notebook is competition-focused and not yet packaged like a clean production repository.",
+        "The existing version documents inference and tuning, but it would benefit from additional visual examples and a clearer ablation-style summary.",
+      ],
+      recommendations: [
+        "Present the project as a strong example of taking an advanced baseline, understanding its moving parts, and improving leaderboard performance through systematic tuning.",
+        "Add one pipeline diagram and a short explanation of where LoFTR ends and geometric verification begins, so the method is easier to understand for recruiters.",
+        "Include qualitative match visualizations to show how inlier filtering improves correspondence quality in difficult scenes.",
+      ],
+      futureDirections: [
+        "Repackage the original Kaggle notebook into a cleaner repository with organized scripts, assets, and reproducible settings.",
+        "Add a post-competition visual analysis comparing raw LoFTR matches versus inliers retained after MAGSAC filtering.",
+        "Extend the project with a short comparison against another matching approach to show broader experimentation beyond one baseline.",
+      ],
+    },
+    sections: [
+      {
+        title: "Why This Project Matters",
+        body: [
+          "这个项目和普通练习题不一样，因为它本身已经有非常强的外部证明力。Kaggle 银牌和 40 / 642 的排名说明你不仅能运行模型，还能在真实竞赛环境下持续调参、验证和优化。",
+          "对作品集来说，它最适合被包装成一个高技术含量项目，用来证明你有处理复杂计算机视觉问题的能力。",
+        ],
+      },
+      {
+        title: "Technical Approach",
+        body: [
+          "从 notebook 看，这个方案的核心是使用 Kornia 的 pretrained LoFTR 生成对应点，然后用 OpenCV 的 USAC_MAGSAC 估计 fundamental matrix。",
+          "你还做了一个小型参数研究，比较不同的阈值、置信度和迭代次数设置，并最终把成绩推进到 0.726。",
+        ],
+      },
+      {
+        title: "How To Present It Honestly And Strongly",
+        body: [
+          "这个项目最好的包装方式不是说‘我从零发明了一套新方法’，而是清楚说明你基于 LoFTR baseline 做了有效优化，并且拿到了实打实的竞赛结果。",
+          "这种写法反而更像真实工作场景，也更能体现你快速理解现有方案、改进 pipeline、并把结果推高的能力。",
+        ],
+      },
+    ],
+  },
+  {
     slug: "ai-search-trends-analysis",
     title: "AI Search Trends and Market Interest Analysis",
     year: "2026",
