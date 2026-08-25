@@ -1,7 +1,12 @@
+"use client";
+
 import Link from "next/link";
+import { useState } from "react";
 import type { ReactNode } from "react";
 
 export function SiteShell({ children }: { children: ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <div className="min-h-screen bg-[var(--color-background)] text-[var(--color-foreground)]">
       <div className="mx-auto flex min-h-screen w-full max-w-7xl flex-col px-6 pb-10 pt-6 sm:px-10 lg:px-12">
@@ -12,12 +17,46 @@ export function SiteShell({ children }: { children: ReactNode }) {
             </p>
           </Link>
 
-          <button type="button" aria-label="Open menu" className="menu-button">
+          <button
+            type="button"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+            className={`menu-button ${menuOpen ? "menu-button-open" : ""}`}
+          >
             <span />
             <span />
             <span />
           </button>
         </header>
+
+        {menuOpen ? (
+          <div className="menu-panel">
+            <div className="menu-panel-header">
+              <p className="menu-panel-kicker">Navigation</p>
+              <button
+                type="button"
+                onClick={() => setMenuOpen(false)}
+                className="menu-close-button"
+              >
+                Close
+              </button>
+            </div>
+
+            <nav className="menu-links">
+              <Link href="/" onClick={() => setMenuOpen(false)}>
+                Home
+              </Link>
+              <Link href="/portfolio" onClick={() => setMenuOpen(false)}>
+                Portfolio
+              </Link>
+              <a href="https://yiweibao.me" target="_blank" rel="noreferrer">
+                Live Site
+              </a>
+              <a href="mailto:hello@example.com">Contact</a>
+            </nav>
+          </div>
+        ) : null}
 
         <main className="flex-1">{children}</main>
 

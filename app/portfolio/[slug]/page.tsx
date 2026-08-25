@@ -14,12 +14,13 @@ export function generateStaticParams() {
   }));
 }
 
-export function generateMetadata({
+export async function generateMetadata({
   params,
 }: {
-  params: Params;
-}): Metadata {
-  const project = getProject(params.slug);
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
 
   if (!project) {
     return {
@@ -33,8 +34,13 @@ export function generateMetadata({
   };
 }
 
-export default function ProjectDetailPage({ params }: { params: Params }) {
-  const project = getProject(params.slug);
+export default async function ProjectDetailPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { slug } = await params;
+  const project = getProject(slug);
 
   if (!project) {
     notFound();
@@ -76,7 +82,7 @@ export default function ProjectDetailPage({ params }: { params: Params }) {
         <section className="grid gap-8 lg:grid-cols-[0.42fr_0.58fr]">
           <div className="space-y-8">
             <div>
-              <p className="section-kicker">Problem</p>
+              <p className="section-kicker">Problem Statement</p>
               <p className="mt-3 text-lg leading-8 text-[var(--color-body)]">
                 {project.problem}
               </p>
@@ -107,6 +113,71 @@ export default function ProjectDetailPage({ params }: { params: Params }) {
             ))}
           </div>
         </section>
+
+        {project.caseStudy ? (
+          <section className="space-y-8 border-t border-white/10 pt-12">
+            <div>
+              <p className="section-kicker">Case Study</p>
+              <h2 className="section-title">A fuller project breakdown, modeled after a portfolio case study.</h2>
+            </div>
+
+            <div className="space-y-6">
+              <article className="case-study-card">
+                <h3>Dataset</h3>
+                <ul className="case-study-list">
+                  {project.caseStudy.dataset.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+
+              <article className="case-study-card">
+                <h3>Methodology</h3>
+                <ul className="case-study-list">
+                  {project.caseStudy.methodology.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+
+              <article className="case-study-card">
+                <h3>Results</h3>
+                <ul className="case-study-list">
+                  {project.caseStudy.results.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+
+              <article className="case-study-card">
+                <h3>Validation and Limitations</h3>
+                <ul className="case-study-list">
+                  {project.caseStudy.limitations.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+
+              <article className="case-study-card">
+                <h3>Business Recommendations</h3>
+                <ul className="case-study-list">
+                  {project.caseStudy.recommendations.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+
+              <article className="case-study-card">
+                <h3>Future Directions</h3>
+                <ul className="case-study-list">
+                  {project.caseStudy.futureDirections.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </article>
+            </div>
+          </section>
+        ) : null}
       </div>
     </SiteShell>
   );
