@@ -125,11 +125,19 @@ For the portfolio site, this project should answer:
 
 Immediate next steps for this repository:
 
-1. Export all four search terms together from Google Trends
-2. Save the CSVs into `/data/raw`
-3. Build the first cleaned table in `/data/processed`
-4. Create one main comparison chart
-5. Write 3 to 5 concrete findings based on the chart
+1. Keep the existing `ChatGPT` single-term export as a pipeline test file
+2. Export all four search terms together from Google Trends
+3. Save the CSVs into `/data/raw`
+4. Build the first cleaned comparison table in `/data/processed`
+5. Create one main comparison chart
+6. Write 3 to 5 concrete findings based on the chart
+
+## Current Progress
+
+- Initial single-term file received: `ChatGPT`, Worldwide, 12 months
+- Cleaning script added in `src/prepare_trends_csv.py`
+- First processed output will be stored in `data/processed/`
+- First intake summary will be stored in `outputs/summary/`
 
 ## Resume / Interview Angle
 
