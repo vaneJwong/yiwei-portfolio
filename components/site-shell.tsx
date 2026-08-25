@@ -53,7 +53,7 @@ export function SiteShell({ children }: { children: ReactNode }) {
               <a href="https://yiweibao.me" target="_blank" rel="noreferrer">
                 Live Site
               </a>
-              <a href="mailto:hello@example.com">Contact</a>
+              <a href="mailto:ybao0620@gmail.com">Contact</a>
             </nav>
           </div>
         ) : null}
@@ -61,7 +61,12 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <main className="flex-1">{children}</main>
 
         <footer className="mt-16 flex flex-col gap-4 border-t border-white/8 pt-8 text-sm text-[var(--color-muted)] sm:flex-row sm:items-center sm:justify-between">
-          <p>Data projects, case studies, and portfolio storytelling.</p>
+          <div className="space-y-1">
+            <p>Data projects, case studies, and portfolio storytelling.</p>
+            <a href="mailto:ybao0620@gmail.com" className="text-white/85">
+              ybao0620@gmail.com
+            </a>
+          </div>
           <div className="flex gap-5">
             <a href="https://github.com/" target="_blank" rel="noreferrer">
               GitHub
