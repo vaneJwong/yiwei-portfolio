@@ -361,6 +361,152 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "chatdb-natural-language-query",
+    title: text(
+      "ChatDB: Natural-Language Database Query System",
+      "ChatDB：自然语言数据库查询系统",
+    ),
+    year: "2024",
+    role: text("Database Systems / Course Project", "数据库系统 / 课程项目"),
+    category: text("Data Engineering", "数据工程"),
+    summary: text(
+      "A command-line system that translates plain-English requests into executable MySQL and MongoDB queries over the same product datasets — filtering, sorting, aggregation, and multi-table joins — and shows the generated query alongside its results.",
+      "一个命令行系统，把英文自然语言请求翻译成可执行的 MySQL 和 MongoDB 查询，在同一批产品数据上完成筛选、排序、聚合和多表连接，并把生成的查询和结果一起展示出来。",
+    ),
+    problem: text(
+      "Plenty of people need answers from a database but cannot write SQL — and even those who can must switch syntax entirely when the same data also lives in MongoDB. ChatDB asks whether one plain-English interface can drive both a relational and a document database without hiding what it actually ran.",
+      "很多人需要从数据库里查东西，却不会写 SQL；就算会写，当同一批数据还存在 MongoDB 里时，语法又要完全换一套。ChatDB 要回答的问题是：能不能用一个英文自然语言界面同时驱动关系型和文档型两个数据库，而且不隐藏它到底执行了什么查询。",
+    ),
+    keyFinding: text(
+      "A deliberately constrained command grammar covers the analytical operations people actually use — filter, sort, limit, aggregate, group, and join — across both database paradigms, as long as parsing is kept separate from execution: the same sentence becomes a MySQL query through one handler and a MongoDB query through the other.",
+      "一套刻意收紧的命令语法，就能覆盖人们真正用到的分析操作——筛选、排序、限制、聚合、分组、连接——而且能同时跑在两种数据库范式上；前提是把“解析”和“执行”分开：同一句话，经 SQL 处理器变成 MySQL 查询，经 NoSQL 处理器变成 MongoDB 查询。",
+    ),
+    accent:
+      "linear-gradient(135deg, rgba(167, 139, 250, 0.95), rgba(91, 33, 182, 0.9) 56%, rgba(24, 10, 46, 1))",
+    tags: ["Python", "MySQL", "MongoDB", "Query Parsing", "CLI"],
+    metrics: [
+      { label: text("Backends", "后端"), value: text("MySQL + MongoDB", "MySQL + MongoDB") },
+      { label: text("Data", "数据"), value: text("3 datasets · ~11,600 products", "3 个数据集 · 约 11,600 件商品") },
+      { label: text("Operations", "支持操作"), value: text("Filter · Sort · Aggregate · Join", "筛选 · 排序 · 聚合 · 连接") },
+      { label: text("Origin", "来源"), value: text("USC DSCI 551 · Fall 2024", "USC DSCI 551 · 2024 秋") },
+    ],
+    caseStudy: {
+      dataset: [
+        text(
+          "Three e-commerce product datasets — appliances (9,576 records), air conditioners (720), and car & motorbike products (1,272) — with fields for category, subcategory, rating, review count, discounted price, and list price.",
+          "三个电商产品数据集：家电（9,576 条）、空调（720 条）、汽车与摩托车用品（1,272 条），字段包括类目、子类目、评分、评论数、折扣价和原价。",
+        ),
+        text(
+          "The same data is loaded into both systems — CSV import into MySQL tables, JSON documents into MongoDB — so one request can be run against either backend and the results compared.",
+          "同一批数据同时装进两个系统——CSV 导入 MySQL 表、JSON 文档存入 MongoDB——这样同一句请求可以在任意一个后端上执行并对比结果。",
+        ),
+      ],
+      methodology: [
+        text(
+          "A pattern-based parser (not a language model) extracts the dataset, filter conditions (rating, review count, price range, discount), sort order, limit, aggregation, and grouping from the sentence, using a documented command grammar.",
+          "解析器基于规则模式（不是语言模型），按一套有文档的命令语法，从句子里提取数据集、筛选条件（评分、评论数、价格区间、折扣）、排序、条数限制、聚合和分组。",
+        ),
+        text(
+          "Join intent is expressed in plain words and mapped to join types: 'related to / matching / combined with' become INNER JOIN, 'including / along with' become LEFT JOIN, and 'together with … connected to' builds a three-table join, using predefined category relationships between the tables.",
+          "连接意图用日常词表达并映射到连接类型：“related to / matching / combined with”是 INNER JOIN，“including / along with”是 LEFT JOIN，“together with … connected to”构建三表连接，连接键是表之间预定义的类目关系。",
+        ),
+        text(
+          "Separate handlers generate and execute the MySQL query or the MongoDB query, and the interface prints the generated query together with the formatted results, so the user can always verify what ran.",
+          "SQL 和 NoSQL 各有独立的处理器负责生成并执行查询；界面会把生成的查询和格式化结果一起打印出来，用户随时能核对到底跑了什么。",
+        ),
+      ],
+      results: [
+        text(
+          "One interface drives both backends: the same English request — for example 'show me appliances with price greater than 30000 and rating greater than 4.5 in descending price limit 10 records' — executes on MySQL or MongoDB depending on the mode selected at startup.",
+          "一个界面驱动两个后端：同一句英文请求——比如“show me appliances with price greater than 30000 and rating greater than 4.5 in descending price limit 10 records”——会根据启动时选的模式在 MySQL 或 MongoDB 上执行。",
+        ),
+        text(
+          "The grammar supports compound conditions, price ranges, discount filters, sorting, limits, count/average/price-range aggregations, group-by-category analysis, and two- and three-table joins combined with conditions and grouping.",
+          "这套语法支持复合条件、价格区间、折扣筛选、排序、条数限制、计数/均价/价格区间聚合、按类目分组分析，以及带条件和分组的二表、三表连接。",
+        ),
+        text(
+          "A documented command guide ships with the project, covering basic, price-based, discount, rating, popularity, aggregation, and join queries for both backends.",
+          "项目附带一份完整的命令指南，覆盖基础、价格、折扣、评分、热度、聚合和连接等各类查询，两个后端都有示例。",
+        ),
+      ],
+      limitations: [
+        text(
+          "The parser is pattern-based, not a general-purpose language model: only the documented grammar works, and phrasing outside it is not understood. That is a deliberate trade — reliability and predictable behavior over open-ended flexibility.",
+          "解析器是基于模式的，不是通用语言模型：只有文档里的语法能被理解，超出范围的说法不行。这是刻意的取舍——用可靠和可预期换开放式灵活性。",
+        ),
+        text(
+          "The application expects the documented CSV column structure and filenames, and requires MySQL and MongoDB services to already be running locally.",
+          "程序要求固定的 CSV 列结构和文件名，并且需要 MySQL 和 MongoDB 服务预先在本地运行。",
+        ),
+        text(
+          "Built as a USC DSCI 551 (Fall 2024) course project, so the scope is a learning tool rather than a production system.",
+          "这是 USC DSCI 551（2024 年秋）的课程项目，定位是学习工具，不是生产系统。",
+        ),
+      ],
+      recommendations: [
+        text(
+          "When one interface must serve multiple data stores, keep parsing and execution separate — the grammar stays stable while each backend gets its own handler.",
+          "当一个界面要服务多个数据存储时，把解析和执行分开——语法保持稳定，每个后端有自己的处理器。",
+        ),
+        text(
+          "Always show the generated query next to the results. It is the trust mechanism that lets a non-expert verify what the system did — a pattern modern LLM text-to-SQL tools still rely on.",
+          "永远把生成的查询和结果一起展示。这是让非专业用户核对系统行为的信任机制——今天的 LLM text-to-SQL 工具依然在用同一招。",
+        ),
+        text(
+          "Constrain the input grammar on purpose: a smaller, documented set of requests that always works beats open-ended input that fails unpredictably.",
+          "刻意收紧输入语法：一套小而全、永远可用的文档化请求，比开放输入但失败不可预测要好。",
+        ),
+      ],
+      futureDirections: [
+        text(
+          "Add an LLM fallback for out-of-grammar requests, keeping the rule that the generated query is shown and confirmed before execution.",
+          "为语法之外的请求加一个 LLM 兜底，但保留“生成查询先展示确认、再执行”的规则。",
+        ),
+        text(
+          "Support arbitrary CSV schemas through a column-mapping step instead of fixed filenames and columns.",
+          "通过列映射支持任意 CSV 结构，不再绑定固定文件名和列。",
+        ),
+        text(
+          "Wrap the CLI in a small web interface so non-technical users can pick a backend and type a request without a terminal.",
+          "给命令行套一个小网页界面，让非技术用户不用终端也能选后端、输请求。",
+        ),
+      ],
+    },
+    sections: [
+      {
+        title: text("Project Framing", "项目定义"),
+        body: [
+          text(
+            "ChatDB comes from a databases course, so its real subject is not the chat interface — it is the contrast between the relational and document models. Running one sentence through both engines makes the contrast concrete: joins become explicit in SQL, while MongoDB leans on document structure and aggregation.",
+            "ChatDB 出自一门数据库课程，所以它真正的主角不是聊天界面，而是关系模型和文档模型之间的对照。让同一句话在两个引擎上各跑一遍，对照就具体了：连接在 SQL 里是显式的，而 MongoDB 更依赖文档结构和聚合管道。",
+          ),
+          text(
+            "The portfolio value is the full path — data modeling in two systems, a parser, query generation, execution, and presentation — built end to end rather than as a notebook exercise.",
+            "它在作品集里的价值是链路完整——两个系统里的数据建模、解析器、查询生成、执行和展示——是端到端做出来的，而不是一个 notebook 练习。",
+          ),
+        ],
+      },
+      {
+        title: text("How It Works", "工作原理"),
+        body: [
+          text(
+            "A request flows through four steps: parse the sentence into a structured intent, generate the backend-specific query, execute it against MySQL or MongoDB, and display the query and the results table together. Each step is a separate module, so the SQL and NoSQL paths share the parser and the terminal formatting but nothing else.",
+            "一句请求走四步：把句子解析成结构化意图、生成对应后端的查询、在 MySQL 或 MongoDB 上执行、把查询和结果表一起展示。每一步都是独立模块，SQL 和 NoSQL 两条路径只共享解析器和终端格式化，其余互不干扰。",
+          ),
+        ],
+      },
+      {
+        title: text("A Design Choice Worth Noting", "一个值得一提的设计选择"),
+        body: [
+          text(
+            "ChatDB predates the current wave of LLM text-to-SQL tools, and it makes the opposite bet: a fixed grammar that never hallucinates a column or invents a join. Its limits are honest ones — it says no to anything outside the grammar instead of guessing — and its habit of showing the generated query is exactly the safeguard the newer tools had to rediscover.",
+            "ChatDB 出现在这波 LLM text-to-SQL 热潮之前，它下的是相反的注：一套固定语法，永远不会臆造列名或编造连接。它的局限很诚实——语法之外的请求直接拒绝，而不是猜——而它“展示生成查询”的习惯，正是后来那些新工具不得不重新发现的安全措施。",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     slug: "ai-search-trends-analysis",
     title: text("AI Search Trends and Market Interest Analysis", "AI 搜索趋势与市场关注度分析"),
     year: "2026",
