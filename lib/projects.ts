@@ -203,6 +203,164 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "hospital-readmission-risk",
+    title: text(
+      "Predicting 30-Day Hospital Readmission Risk",
+      "30 天医院再入院风险预测",
+    ),
+    year: "2026",
+    role: text("Healthcare Analytics / Case Study", "医疗健康分析 / 案例研究"),
+    category: text("Healthcare Analytics", "医疗健康分析"),
+    summary: text(
+      "Using 101,766 de-identified inpatient encounters, this project identifies which patients are most likely to be readmitted within 30 days of discharge, and builds a recall-first risk model to flag them before they leave the hospital.",
+      "基于 101,766 条脱敏住院记录，识别出院后 30 天内最可能再入院的患者，并构建一个以召回率优先的风险模型，在患者出院前就把他们标记出来。",
+    ),
+    problem: text(
+      "Roughly one in eleven patients is back in the hospital within 30 days of discharge. Readmissions are costly for hospitals, disruptive for patients, and financially penalized when they exceed expected rates — but follow-up resources are limited, so care teams cannot call every discharged patient and need a defensible way to prioritize.",
+      "大约每 11 位患者中就有 1 位在出院后 30 天内再次入院。再入院对医院成本高、对患者负担大，超标时还会被罚款；但随访资源有限，护理团队不可能给每位出院患者都打电话，需要一套站得住脚的优先级排序方法。",
+    ),
+    keyFinding: text(
+      "Prior inpatient use is the strongest risk gradient: readmission rises from 8.0% for patients with no prior inpatient visits to 22.7% for those with three, and patients discharged to a rehab facility readmit at 26.3% versus 6.9% for those sent home — while the primary diagnosis chapter barely moves the rate (8–11%).",
+      "既往住院次数是最强的风险梯度：再入院率从无既往住院的 8.0% 一路升到住院 3 次的 22.7%；出院去康复机构的患者再入院率 26.3%，而回家休养的只有 6.9%——相比之下，主要诊断类别对再入院率的影响很小（8–11%）。",
+    ),
+    accent:
+      "linear-gradient(135deg, rgba(56, 189, 248, 0.95), rgba(3, 105, 161, 0.9) 56%, rgba(6, 24, 44, 1))",
+    tags: ["Python", "SQL", "Scikit-learn", "Healthcare", "Logistic Regression"],
+    metrics: [
+      { label: text("Dataset", "数据集"), value: text("101,766 encounters", "101,766 条住院记录") },
+      { label: text("Cohort", "分析队列"), value: text("71,518 patients", "71,518 名患者") },
+      { label: text("Readmission Rate", "再入院率"), value: text("8.8%", "8.8%") },
+      { label: text("Model", "模型"), value: text("Logistic AUC 0.62 · Recall 50%", "逻辑回归 AUC 0.62 · 召回率 50%") },
+    ],
+    caseStudy: {
+      dataset: [
+        text(
+          "UCI Diabetes 130-US Hospitals dataset: 101,766 de-identified inpatient encounters from 130 U.S. hospitals (1999–2008), covering 71,518 unique patients. Public, de-identified data — no PHI.",
+          "UCI Diabetes 130-US Hospitals 数据集：来自美国 130 家医院的 101,766 条脱敏住院记录（1999–2008 年），覆盖 71,518 名患者。公开脱敏数据，不含个人健康信息。",
+        ),
+        text(
+          "To avoid double-counting frequent patients, the modeling cohort uses each patient's first encounter only (71,518 patients). The outcome is any readmission within 30 days of discharge.",
+          "为避免高频患者被重复计数，建模队列只取每位患者的首次住院记录（71,518 人），结局变量为出院后 30 天内是否再入院。",
+        ),
+      ],
+      methodology: [
+        text(
+          "Features describe utilization history (prior inpatient, emergency, and outpatient visits), the index stay (length of stay, lab procedures, medication count, diagnoses), discharge disposition, primary diagnosis chapter, and diabetes treatment (insulin regimen, A1C testing).",
+          "特征包括既往利用史（住院、急诊、门诊次数）、本次住院信息（住院时长、化验次数、用药数量、诊断数量）、出院去向、主要诊断类别和糖尿病治疗方案（胰岛素方案、A1C 检测）。",
+        ),
+        text(
+          "Two models were compared — logistic regression and random forest. Because a missed readmission costs far more than an extra follow-up call, models are judged primarily on recall, with AUC and precision reported for context.",
+          "对比了逻辑回归和随机森林两个模型。由于漏掉一位会再入院的患者，代价远高于多打一通随访电话，模型评估以召回率为主，AUC 和精确率作为参考一并报告。",
+        ),
+        text(
+          "All headline cuts were produced in Python (pandas, scikit-learn) and replicated in SQL, so the same questions can be answered from either a notebook or a warehouse table.",
+          "所有核心切分都用 Python（pandas、scikit-learn）完成，并用 SQL 复现了一遍，同一批问题既能在 notebook 里回答，也能在数仓表上回答。",
+        ),
+      ],
+      results: [
+        text(
+          "The overall 30-day readmission rate is 8.8%.",
+          "整体 30 天再入院率为 8.8%。",
+        ),
+        text(
+          "Readmission rises monotonically with prior inpatient visits: 0 visits → 8.0%, 1 → 12.5%, 2 → 18.1%, 3 → 22.7%. A patient with any prior admission is a different risk class, not a slightly worse one.",
+          "再入院率随既往住院次数单调上升：0 次 → 8.0%，1 次 → 12.5%，2 次 → 18.1%，3 次 → 22.7%。有过住院史的患者是另一个风险等级，而不是略差一点。",
+        ),
+        text(
+          "Discharge disposition matters: patients discharged to a rehab facility readmitted at 26.3% and to another inpatient institution at 20.6%, versus 6.9% for patients discharged home and 9.5% with home-health services.",
+          "出院去向影响明显：去康复机构的患者再入院率 26.3%，转其他住院机构的 20.6%，而回家休养的只有 6.9%，居家护理服务的为 9.5%。",
+        ),
+        text(
+          "Readmitted patients stay longer and take more medications (median stay 4 vs. 3 days; mean 16.6 vs. 15.6 medications), while readmission rates by primary diagnosis chapter are comparatively flat (8–11%) — complexity, not one specific condition, drives the risk.",
+          "再入院患者住院更久、用药更多（中位住院 4 天 vs 3 天；平均用药 16.6 种 vs 15.6 种），而各主要诊断类别的再入院率相对平坦（8–11%）——驱动风险的是整体病情复杂度，而不是某一种病。",
+        ),
+        text(
+          "Model comparison: logistic regression reached AUC 0.620 with 50.2% recall and 12.4% precision; random forest reached AUC 0.647 with 33.4% recall and 17.5% precision. The logistic model is the primary choice because the triage use case needs recall. Top predictors: lab procedure count, medication count, discharge disposition, length of stay, and diagnosis count.",
+          "模型对比：逻辑回归 AUC 0.620、召回率 50.2%、精确率 12.4%；随机森林 AUC 0.647、召回率 33.4%、精确率 17.5%。因为分诊场景更需要召回率，最终以逻辑回归为主模型。最重要的预测变量：化验次数、用药数量、出院去向、住院时长、诊断数量。",
+        ),
+      ],
+      limitations: [
+        text(
+          "The data are from 1999–2008 and diabetes-focused; coding and practice patterns have changed since.",
+          "数据来自 1999–2008 年且以糖尿病为主，此后编码和临床实践都已变化。",
+        ),
+        text(
+          "The dataset has no cost fields and limited clinical granularity, and discrimination is modest (AUC 0.62) — typical for encounter-level data without clinical detail. The model is a triage aid for prioritizing follow-up, not a decision-maker.",
+          "数据集没有费用字段，临床细节有限，模型区分度不高（AUC 0.62）——这在缺少临床细节的就诊级数据里很常见。因此模型定位是辅助分诊、排随访优先级，而不是替人做决定。",
+        ),
+        text(
+          "Findings are directional — a demonstration of method (cohort definition, leakage-aware cohort construction, recall-first evaluation) rather than a deployable clinical tool.",
+          "结论是方向性的——展示的是方法（队列定义、防泄漏的队列构建、召回优先的评估方式），而不是一个可直接上线的临床工具。",
+        ),
+      ],
+      recommendations: [
+        text(
+          "Prioritize follow-up calls using two simple flags first — any prior inpatient visit, and discharge to a facility rather than home. These two rules alone separate the highest-risk patients before any model is involved.",
+          "随访电话先按两个简单标记排优先级：有既往住院史、出院去向是机构而非家庭。不用模型，这两条规则就能先把最高风险的患者分出来。",
+        ),
+        text(
+          "Concentrate post-discharge support on rehab and inter-facility discharges, where readmission runs three to four times the home-discharge rate.",
+          "把出院后支持集中在康复机构和转院出院的患者身上——他们的再入院率是回家休养患者的三到四倍。",
+        ),
+        text(
+          "Use the model score as a ranked call list for the follow-up team, and review false negatives regularly to see which risk patterns the features still miss.",
+          "把模型分数当作随访团队的排序电话清单，并定期复盘漏检案例，看现有特征还漏掉了哪些风险模式。",
+        ),
+      ],
+      futureDirections: [
+        text(
+          "Test calibration and fairness of the risk score across age, sex, and race groups before any operational use.",
+          "在任何实际使用前，先检验风险分数在不同年龄、性别、族裔群体中的校准度和公平性。",
+        ),
+        text(
+          "Add outpatient and pharmacy data to capture post-discharge adherence signals the encounter record cannot see.",
+          "加入门诊和药房数据，捕捉就诊记录看不到的出院后依从性信号。",
+        ),
+        text(
+          "Package the model as a small scoring tool: enter discharge-time features, get a risk flag with the top contributing factors.",
+          "把模型做成一个小评分工具：输入出院时特征，输出风险标记和最主要的贡献因素。",
+        ),
+        text(
+          "Validate the prior-utilization gradient on a more recent dataset to check it still holds under current practice patterns.",
+          "在更新的数据集上验证既往利用史这个梯度在当前临床实践下是否依然成立。",
+        ),
+      ],
+    },
+    sections: [
+      {
+        title: text("Project Framing", "项目定义"),
+        body: [
+          text(
+            "The question is deliberately operational: not 'what correlates with readmission?' but 'who should the follow-up team call first on Monday morning?' That framing drives every later choice — the first-encounter cohort, the recall-first evaluation, and the plain-language risk flags.",
+            "这个问题从一开始就定得很实际：不是“什么和再入院相关”，而是“周一早上随访团队应该先给谁打电话”。这个定位决定了后面每一步——首次住院队列、召回优先的评估方式、以及能直接落地的风险标记。",
+          ),
+          text(
+            "The cohort construction matters as much as the model: using only each patient's first encounter prevents frequent patients from dominating the training data and keeps the prediction honest — at discharge time, you only know the past, never the future.",
+            "队列构建和模型本身一样重要：只取每位患者的首次住院，避免高频患者主导训练数据，也保证预测是诚实的——出院那一刻，你只知道过去，不知道未来。",
+          ),
+        ],
+      },
+      {
+        title: text("Why Recall Comes First", "为什么召回率优先"),
+        body: [
+          text(
+            "Most textbook evaluations optimize accuracy or AUC. Here the costs are asymmetric: a false alarm costs one phone call, while a missed readmission can cost a patient a serious setback and a hospital a penalty. So the model is tuned and judged on how many eventual readmissions it catches — about half — with precision reported honestly alongside.",
+            "多数教科书式评估优化的是准确率或 AUC。但这里的代价是不对称的：误报只多打一通电话，漏检可能让患者病情反复、让医院被罚款。所以模型按“能抓住多少最终会再入院的人”来调和评判——大约一半——同时把精确率如实摆在一边。",
+          ),
+        ],
+      },
+      {
+        title: text("What I Would Tell the Care Team", "我会怎么跟护理团队汇报"),
+        body: [
+          text(
+            "The deliverable is not the model — it is a short, ranked call list and two rules anyone can apply without one: call patients with prior admissions first, and watch facility discharges three times as closely as home discharges. The analysis only earns its place if it changes how the team spends its Monday.",
+            "真正的交付物不是模型，而是一份排好序的电话清单，加上两条不用模型也能执行的规则：先打有住院史的电话，对机构出院患者的关注度要是家庭出院的三倍。分析只有改变了团队周一的工作方式，才算有价值。",
+          ),
+        ],
+      },
+    ],
+  },
+  {
     slug: "ai-search-trends-analysis",
     title: text("AI Search Trends and Market Interest Analysis", "AI 搜索趋势与市场关注度分析"),
     year: "2026",
