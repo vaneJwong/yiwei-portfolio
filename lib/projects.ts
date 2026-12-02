@@ -361,21 +361,21 @@ export const projects: Project[] = [
     ],
   },
   {
-    slug: "chatdb-natural-language-query",
+    slug: "talkdb-natural-language-query",
     title: text(
-      "ChatDB: Natural-Language Database Query System",
-      "ChatDB：自然语言数据库查询系统",
+      "TalkDB: Natural Language Interface for SQL & NoSQL Databases",
+      "TalkDB：面向 SQL 与 NoSQL 数据库的自然语言查询界面",
     ),
     year: "2024",
-    role: text("Database Systems / Course Project", "数据库系统 / 课程项目"),
+    role: text("Natural Language Interface / Data Tool", "自然语言界面 / 数据工具"),
     category: text("Data Engineering", "数据工程"),
     summary: text(
       "A command-line system that translates plain-English requests into executable MySQL and MongoDB queries over the same product datasets — filtering, sorting, aggregation, and multi-table joins — and shows the generated query alongside its results.",
       "一个命令行系统，把英文自然语言请求翻译成可执行的 MySQL 和 MongoDB 查询，在同一批产品数据上完成筛选、排序、聚合和多表连接，并把生成的查询和结果一起展示出来。",
     ),
     problem: text(
-      "Plenty of people need answers from a database but cannot write SQL — and even those who can must switch syntax entirely when the same data also lives in MongoDB. ChatDB asks whether one plain-English interface can drive both a relational and a document database without hiding what it actually ran.",
-      "很多人需要从数据库里查东西，却不会写 SQL；就算会写，当同一批数据还存在 MongoDB 里时，语法又要完全换一套。ChatDB 要回答的问题是：能不能用一个英文自然语言界面同时驱动关系型和文档型两个数据库，而且不隐藏它到底执行了什么查询。",
+      "Plenty of people need answers from a database but cannot write SQL — and even those who can must switch syntax entirely when the same data also lives in MongoDB. TalkDB asks whether one plain-English interface can drive both a relational and a document database without hiding what it actually ran.",
+      "很多人需要从数据库里查东西，却不会写 SQL；就算会写，当同一批数据还存在 MongoDB 里时，语法又要完全换一套。TalkDB 要回答的问题是：能不能用一个英文自然语言界面同时驱动关系型和文档型两个数据库，而且不隐藏它到底执行了什么查询。",
     ),
     keyFinding: text(
       "A deliberately constrained command grammar covers the analytical operations people actually use — filter, sort, limit, aggregate, group, and join — across both database paradigms, as long as parsing is kept separate from execution: the same sentence becomes a MySQL query through one handler and a MongoDB query through the other.",
@@ -388,7 +388,7 @@ export const projects: Project[] = [
       { label: text("Backends", "后端"), value: text("MySQL + MongoDB", "MySQL + MongoDB") },
       { label: text("Data", "数据"), value: text("3 datasets · ~11,600 products", "3 个数据集 · 约 11,600 件商品") },
       { label: text("Operations", "支持操作"), value: text("Filter · Sort · Aggregate · Join", "筛选 · 排序 · 聚合 · 连接") },
-      { label: text("Origin", "来源"), value: text("USC DSCI 551 · Fall 2024", "USC DSCI 551 · 2024 秋") },
+      { label: text("Engine", "引擎"), value: text("Deterministic NL parser", "确定性自然语言解析器") },
     ],
     caseStudy: {
       dataset: [
@@ -439,8 +439,8 @@ export const projects: Project[] = [
           "程序要求固定的 CSV 列结构和文件名，并且需要 MySQL 和 MongoDB 服务预先在本地运行。",
         ),
         text(
-          "Built as a USC DSCI 551 (Fall 2024) course project, so the scope is a learning tool rather than a production system.",
-          "这是 USC DSCI 551（2024 年秋）的课程项目，定位是学习工具，不是生产系统。",
+          "The scope is deliberately focused: three product datasets and one documented grammar, rather than arbitrary schemas and open-ended language.",
+          "范围是刻意收窄的：三个产品数据集和一套有文档的语法，而不是任意表结构和开放式语言。",
         ),
       ],
       recommendations: [
@@ -477,8 +477,8 @@ export const projects: Project[] = [
         title: text("Project Framing", "项目定义"),
         body: [
           text(
-            "ChatDB comes from a databases course, so its real subject is not the chat interface — it is the contrast between the relational and document models. Running one sentence through both engines makes the contrast concrete: joins become explicit in SQL, while MongoDB leans on document structure and aggregation.",
-            "ChatDB 出自一门数据库课程，所以它真正的主角不是聊天界面，而是关系模型和文档模型之间的对照。让同一句话在两个引擎上各跑一遍，对照就具体了：连接在 SQL 里是显式的，而 MongoDB 更依赖文档结构和聚合管道。",
+            "TalkDB's real subject is not the chat interface — it is the contrast between the relational and document models. Running one sentence through both engines makes the contrast concrete: joins become explicit in SQL, while MongoDB leans on document structure and aggregation.",
+            "TalkDB 真正的主角不是聊天界面，而是关系模型和文档模型之间的对照。让同一句话在两个引擎上各跑一遍，对照就具体了：连接在 SQL 里是显式的，而 MongoDB 更依赖文档结构和聚合管道。",
           ),
           text(
             "The portfolio value is the full path — data modeling in two systems, a parser, query generation, execution, and presentation — built end to end rather than as a notebook exercise.",
@@ -499,8 +499,8 @@ export const projects: Project[] = [
         title: text("A Design Choice Worth Noting", "一个值得一提的设计选择"),
         body: [
           text(
-            "ChatDB predates the current wave of LLM text-to-SQL tools, and it makes the opposite bet: a fixed grammar that never hallucinates a column or invents a join. Its limits are honest ones — it says no to anything outside the grammar instead of guessing — and its habit of showing the generated query is exactly the safeguard the newer tools had to rediscover.",
-            "ChatDB 出现在这波 LLM text-to-SQL 热潮之前，它下的是相反的注：一套固定语法，永远不会臆造列名或编造连接。它的局限很诚实——语法之外的请求直接拒绝，而不是猜——而它“展示生成查询”的习惯，正是后来那些新工具不得不重新发现的安全措施。",
+            "TalkDB makes the opposite bet to the current wave of LLM text-to-SQL tools: a fixed grammar that never hallucinates a column or invents a join. Its limits are honest ones — it says no to anything outside the grammar instead of guessing — and its habit of showing the generated query is exactly the safeguard the newer tools had to rediscover.",
+            "TalkDB 和这波 LLM text-to-SQL 工具下的是相反的注：一套固定语法，永远不会臆造列名或编造连接。它的局限很诚实——语法之外的请求直接拒绝，而不是猜——而它“展示生成查询”的习惯，正是后来那些新工具不得不重新发现的安全措施。",
           ),
         ],
       },
